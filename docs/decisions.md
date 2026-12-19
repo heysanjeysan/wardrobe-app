@@ -60,3 +60,9 @@ Mockup: https://claude.ai/artifact/WE1EdVwa3BVSGL2kuqCnqL
 - Type: **New York** (system serif, `.fontDesign(.serif)`) for large titles, item names, outfit names and sheet titles. Everything else (tags, numbers, buttons, body) stays San Francisco. No bundled fonts; Dynamic Type and Bold Text work automatically.
 - Liquid Glass: system tab bar (Wardrobe, Outfits later, Search as a separate glass button), glass toolbar buttons, floating glass "Worn today" button that fills with the accent once tapped.
 - Dark mode: an Atelier dark variant is designed during Build step 1 (same accent family, dark green-black ground).
+
+## Build step 1 (2026-12-19)
+
+- New Playgrounds App projects default to a lower minimum iOS version than 26. Rather than hand-editing `Package.swift` (which Playgrounds manages), every app type is marked `@available(iOS 26.0, *)` and the app entry point checks `#available(iOS 26.0, *)`. This compiles whatever the project's minimum is.
+- Previews wrap their view in `if #available(iOS 26.0, *)` for the same reason.
+- Colours live in `Theme` with explicit light and dark values. Navigation titles use New York through `UINavigationBar` appearance; in-view serif text uses `Theme.serif(_:)`.

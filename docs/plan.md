@@ -23,7 +23,7 @@
 
 One PR each. Every step runs on its own in Playgrounds.
 
-1. [ ] **App shell**: `TabView` with Wardrobe and Search, empty state, Settings sheet stub.
+1. [x] **App shell**: `TabView` with Wardrobe and Search, empty state, Settings sheet stub.
 2. [ ] **Items from the photo library**: `WardrobeItem` model (versioned schema v1), image file storage, `PhotosPicker`, grid of items, type picker.
 3. [ ] **Item page and tags**: detail screen, full tag form with starter lists, edit and delete.
 4. [ ] **Background cutout**: Vision cutout service, Cutout / Original toggle (cutout by default).
