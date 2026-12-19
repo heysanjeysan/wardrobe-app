@@ -14,6 +14,7 @@ struct WardrobeApp: App {
         WindowGroup {
             if #available(iOS 26.0, *) {
                 RootView()
+                    .modelContainer(WardrobeStore.container)
             } else {
                 Text("Wardrobe needs iOS or iPadOS 26.")
                     .padding()

@@ -66,3 +66,10 @@ Mockup: https://claude.ai/artifact/WE1EdVwa3BVSGL2kuqCnqL
 - New Playgrounds App projects default to a lower minimum iOS version than 26. Rather than hand-editing `Package.swift` (which Playgrounds manages), every app type is marked `@available(iOS 26.0, *)` and the app entry point checks `#available(iOS 26.0, *)`. This compiles whatever the project's minimum is.
 - Previews wrap their view in `if #available(iOS 26.0, *)` for the same reason.
 - Colours live in `Theme` with explicit light and dark values. Navigation titles use New York through `UINavigationBar` appearance; in-view serif text uses `Theme.serif(_:)`.
+
+## Build step 2 (2026-12-19)
+
+- `WardrobeItem` holds every Phase 1 tag from day one (most are filled in from step 3), so schema v1 shouldn't need a migration for Phase 1.
+- Type and status are stored as strings (raw values of `ItemType` / `ItemStatus`), so new options never need a migration.
+- Original photos are saved as JPEG, longest edge 2048 px, rotation baked in. Grid thumbnails are read from disk at 600 px off the main thread.
+- Until the item page exists (step 3), long-press a card to delete it.
