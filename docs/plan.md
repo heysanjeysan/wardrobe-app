@@ -4,8 +4,8 @@
 
 - [x] Repo skeleton
 - [x] Discuss
-- [x] Design (Phase 1)
-- [ ] Plan
+- [x] Design (Phase 1, including visual design)
+- [x] Plan (Phase 1)
 - [ ] Build
 - [ ] Test
 - [ ] Review
@@ -19,7 +19,7 @@
 - [ ] Phase 4: Trial Room
 - [ ] Phase 5: Care labels
 
-## Phase 1 build steps (draft, awaiting confirmation)
+## Phase 1 build steps (confirmed 2026-12-19)
 
 One PR each. Every step runs on its own in Playgrounds.
 

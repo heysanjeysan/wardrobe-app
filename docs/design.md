@@ -2,6 +2,10 @@
 
 Confirmed by Jehan on 2026-12-19. The headline decisions are also in `decisions.md`.
 
+## Visual style
+
+Atelier look with New York titles. See the visual design entry in `decisions.md` and the [mockup](https://claude.ai/artifact/WE1EdVwa3BVSGL2kuqCnqL).
+
 ## Navigation
 
 A system `TabView` (Liquid Glass tab bar for free). Tabs are added as phases ship:

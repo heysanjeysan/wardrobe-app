@@ -50,3 +50,13 @@ Full detail in `design.md`.
 - Images stored as files: original JPEG (max 2048 px) and cutout PNG, referenced by file name from SwiftData.
 - Backup: one Apple Archive (`.aar`) with `data.json` and `Images/`, via `fileExporter` / `fileImporter`. Restore replaces everything after a confirmation. Reminder banner after 14 days without a backup; no notifications.
 - Glass only on bars and floating controls, never on content.
+
+## Visual design (confirmed by Jehan 2026-12-19)
+
+Mockup: https://claude.ai/artifact/WE1EdVwa3BVSGL2kuqCnqL
+
+- Look: **Atelier**. Warm off-white ground (`#FBFAF8`), deep green accent (`#2F5D50`), large rounded cards (28 pt).
+- Every item has its own visible card, tinted from the item's own colour (20% mix into the ground). Very light items (white, cream) use a warm linen card (`#ECE6DC`) so they never blend into the background.
+- Type: **New York** (system serif, `.fontDesign(.serif)`) for large titles, item names, outfit names and sheet titles. Everything else (tags, numbers, buttons, body) stays San Francisco. No bundled fonts; Dynamic Type and Bold Text work automatically.
+- Liquid Glass: system tab bar (Wardrobe, Outfits later, Search as a separate glass button), glass toolbar buttons, floating glass "Worn today" button that fills with the accent once tapped.
+- Dark mode: an Atelier dark variant is designed during Build step 1 (same accent family, dark green-black ground).
