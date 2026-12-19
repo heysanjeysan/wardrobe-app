@@ -37,3 +37,16 @@ Newest stage at the bottom. Each entry records what was decided, why, and when i
 - SwiftData schema is versioned from the first model.
 - No unit-test target: each PR ships a manual test script, and logic lives in `Services/`.
 - Every file and type name is unique (Playgrounds folders don't namespace).
+
+## Design, Phase 1 (confirmed by Jehan 2026-12-19)
+
+Full detail in `design.md`.
+
+- Tabs: Wardrobe and Search (`role: .search`) in Phase 1. Outfits, Studio and Trial Room are added as their phases ship. Settings is a sheet from a gear button in the Wardrobe toolbar.
+- Wardrobe: adaptive grid of cutouts on plain cards, toolbar filter, sort and `+` (Take Photo, Choose from Library). Archived and donated items are hidden unless filtered for.
+- Add item: photo first, cutout runs in the background while the tag form is open. Only type is required.
+- Item page: Cutout / Original toggle with **cutout as the default**. Stats row (wears, cost per wear, frequency, last worn). Floating Liquid Glass "Worn today" button; a second tap the same day undoes it.
+- Tags: type, occasion and colour come from starter lists; colour is a fixed palette of about 16 named colours, and the suggestion picks the nearest.
+- Images stored as files: original JPEG (max 2048 px) and cutout PNG, referenced by file name from SwiftData.
+- Backup: one Apple Archive (`.aar`) with `data.json` and `Images/`, via `fileExporter` / `fileImporter`. Restore replaces everything after a confirmation. Reminder banner after 14 days without a backup; no notifications.
+- Glass only on bars and floating controls, never on content.

@@ -20,6 +20,7 @@ Development happens in **Swift Playgrounds on iPad** (App project). This repo is
 
 - [`docs/brief.md`](docs/brief.md): the product and tech spec
 - [`docs/decisions.md`](docs/decisions.md): decisions log, one entry per stage
+- [`docs/design.md`](docs/design.md): screens, data model and storage design
 - [`docs/plan.md`](docs/plan.md): stage and phase checklist
 - [`docs/CHANGELOG.md`](docs/CHANGELOG.md): what each PR changed
 

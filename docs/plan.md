@@ -4,7 +4,7 @@
 
 - [x] Repo skeleton
 - [x] Discuss
-- [ ] Design
+- [x] Design (Phase 1)
 - [ ] Plan
 - [ ] Build
 - [ ] Test
