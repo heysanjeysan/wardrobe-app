@@ -27,3 +27,12 @@ Development happens in **Swift Playgrounds on iPad** (App project). This repo is
 ## Workflow
 
 Stages: Discuss > Design > Plan > Build > Test > Review > Deploy. One pull request per feature or step. Each PR description lists every file to create, replace or delete in Playgrounds, and how to test it.
+
+## Your steps for each pull request
+
+1. Open the PR link. The **Files changed** tab shows every file; the description lists what to create, replace or delete.
+2. In Swift Playgrounds, make those changes. To copy a file: open it on GitHub, tap **Raw** (or the copy button), select all, copy, then paste over the whole file in Playgrounds.
+3. Run the app and follow the PR's **How to test** steps.
+4. If Playgrounds shows an error, copy the error text and the file name into the project chat. It gets fixed in the same PR; repeat from step 2 with the updated files.
+5. When it works, go back to the PR on GitHub, tap **Merge pull request**, then **Confirm merge**. Don't use "Delete branch" (it's reused).
+6. Say "merged" in the chat, and the next step starts.
