@@ -1,0 +1,37 @@
+# Plan
+
+## Stages
+
+- [x] Repo skeleton
+- [x] Discuss
+- [x] Design (Phase 1, including visual design)
+- [x] Plan (Phase 1)
+- [ ] Build
+- [ ] Test
+- [ ] Review
+- [ ] Deploy (TestFlight, needs the paid Apple Developer Program)
+
+## Phases
+
+- [ ] Phase 1: Wardrobe + Backup
+- [ ] Phase 2: Outfit log
+- [ ] Phase 3: Flat lay
+- [ ] Phase 4: Trial Room
+- [ ] Phase 5: Care labels
+
+## Phase 1 build steps (confirmed 2026-12-19)
+
+One PR each. Every step runs on its own in Playgrounds.
+
+1. [ ] **App shell**: `TabView` with Wardrobe and Search, empty state, Settings sheet stub.
+2. [ ] **Items from the photo library**: `WardrobeItem` model (versioned schema v1), image file storage, `PhotosPicker`, grid of items, type picker.
+3. [ ] **Item page and tags**: detail screen, full tag form with starter lists, edit and delete.
+4. [ ] **Background cutout**: Vision cutout service, Cutout / Original toggle (cutout by default).
+5. [ ] **Colour suggestion**: dominant-colour extraction mapped to the named palette.
+6. [ ] **System camera**: Take Photo, "Also save to Photos" setting. Needs Camera and Photo Library Add capabilities in App Settings.
+7. [ ] **Wear tracking**: floating "Worn today" button, stats row, frequency category, cost per wear.
+8. [ ] **Status, filter and sort**: archive and donate, filter and sort menus, "Not worn in 6 months".
+9. [ ] **Search tab**: search across all tags with status scopes.
+10. [ ] **Backup**: export and restore `.aar`, "Last backed up" date, reminder banner.
+
+Later phases get their steps when we reach them.
