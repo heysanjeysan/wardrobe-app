@@ -8,7 +8,7 @@ Newest stage at the bottom. Each entry records what was decided, why, and when i
 - `Package.swift` stays out of the repo. Playgrounds manages it; capabilities are set in App Settings.
 - Toolchain: Swift Playgrounds 4.7 or later (first version with Swift 6 and the iOS 26 SDK).
 
-## Discuss (2026-12-19, awaiting confirmation)
+## Discuss (confirmed by Jehan 2026-12-19)
 
 **Environment**
 - Jehan's setup: iPad Pro 11-inch (M4), iPadOS 26.6.2, Swift Playgrounds 4.7. iOS 26 APIs (Liquid Glass, current SwiftData and Vision) are available today.

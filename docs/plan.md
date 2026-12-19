@@ -3,7 +3,7 @@
 ## Stages
 
 - [x] Repo skeleton
-- [ ] Discuss (decisions logged, awaiting confirmation)
+- [x] Discuss
 - [ ] Design
 - [ ] Plan
 - [ ] Build
