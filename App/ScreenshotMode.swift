@@ -27,6 +27,7 @@ struct ScreenshotRootView: View {
         Group {
             if let container {
                 content
+                    .tint(Theme.accent)
                     .modelContainer(container)
             } else {
                 Color.clear
