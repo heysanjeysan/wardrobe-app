@@ -13,8 +13,12 @@ struct WardrobeApp: App {
     var body: some Scene {
         WindowGroup {
             if #available(iOS 26.0, *) {
-                RootView()
-                    .modelContainer(WardrobeStore.container)
+                if let screen = ScreenshotMode.screen {
+                    ScreenshotRootView(screen: screen)
+                } else {
+                    RootView()
+                        .modelContainer(WardrobeStore.container)
+                }
             } else {
                 Text("Wardrobe needs iOS or iPadOS 26.")
                     .padding()

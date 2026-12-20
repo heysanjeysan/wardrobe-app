@@ -2,7 +2,7 @@
 
 A personal wardrobe manager for iPhone, shared with friends and family. Built in SwiftUI with SwiftData, iOS 26 minimum, everything on-device (no accounts, no backend).
 
-Development happens in **Swift Playgrounds on iPad** (App project). This repo is the source of truth, and its folders mirror the Playgrounds project exactly, so any file can be copied across 1:1.
+This repo is the source of truth. Every pull request is built in the cloud by GitHub Actions (Xcode 26 on macOS), which also posts simulator screenshots to the PR. Once the Apple Developer Program is active, merged changes go to TestFlight for installing on iPhone.
 
 ## Layout
 
@@ -12,9 +12,11 @@ Development happens in **Swift Playgrounds on iPad** (App project). This repo is
 | `Models/` | SwiftData `@Model` types and small value types |
 | `Views/` | SwiftUI screens and components, grouped by feature |
 | `Services/` | Non-UI logic: image storage, Vision cutout/OCR, colour extraction, backup |
-| `docs/` | Project docs (not copied to Playgrounds) |
+| `docs/` | Project docs |
+| `scripts/` | CI helper scripts (screenshots) |
+| `.github/workflows/` | The cloud build |
 
-`Package.swift` is not kept here. Playgrounds owns it, and capabilities (camera, photo library) are set in Playgrounds' App Settings instead.
+The Xcode project is generated from `project.yml` with [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`xcodegen generate`), so `Wardrobe.xcodeproj` isn't committed.
 
 ## Docs
 
@@ -26,13 +28,12 @@ Development happens in **Swift Playgrounds on iPad** (App project). This repo is
 
 ## Workflow
 
-Stages: Discuss > Design > Plan > Build > Test > Review > Deploy. One pull request per feature or step. Each PR description lists every file to create, replace or delete in Playgrounds, and how to test it.
+Stages: Discuss > Design > Plan > Build > Test > Review > Deploy. One pull request per feature or step. Each PR description lists what changed and how to test it.
 
 ## Your steps for each pull request
 
-1. Open the PR link. The **Files changed** tab shows every file; the description lists what to create, replace or delete.
-2. In Swift Playgrounds, make those changes. To copy a file: open it on GitHub, tap **Raw** (or the copy button), select all, copy, then paste over the whole file in Playgrounds.
-3. Run the app and follow the PR's **How to test** steps.
-4. If Playgrounds shows an error, copy the error text and the file name into the project chat. It gets fixed in the same PR; repeat from step 2 with the updated files.
-5. When it works, go back to the PR on GitHub, tap **Merge pull request**, then **Confirm merge**. Don't use "Delete branch" (it's reused).
-6. Say "merged" in the chat, and the next step starts.
+1. Open the PR link. Wait for the green tick next to the latest commit (the cloud build, about 10 minutes).
+2. Scroll to the **Screenshots** comment and check the screens look right. Reply in the project chat with anything to change.
+3. Once TestFlight is set up: the build also arrives in the TestFlight app on your iPhone after merging.
+4. When you're happy, tap **Merge pull request**, then **Confirm merge**. Don't use "Delete branch" (it's reused).
+5. Say "merged" in the chat, and the next step starts.

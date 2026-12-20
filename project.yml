@@ -1,0 +1,38 @@
+# XcodeGen spec: `xcodegen generate` turns this into Wardrobe.xcodeproj.
+# The .xcodeproj is not committed; CI generates it on every build.
+name: Wardrobe
+options:
+  bundleIdPrefix: com.heysanjeysan
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+targets:
+  Wardrobe:
+    type: application
+    platform: iOS
+    scheme: {}
+    sources:
+      - App
+      - Models
+      - Services
+      - Views
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.heysanjeysan.wardrobe
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Wardrobe
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        INFOPLIST_KEY_NSCameraUsageDescription: "Take photos of your clothes to add them to your wardrobe."
+        INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription: "Save the photos you take in Wardrobe to your Photos library."
+        INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: ""

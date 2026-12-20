@@ -86,3 +86,14 @@ Mockup: https://claude.ai/artifact/WE1EdVwa3BVSGL2kuqCnqL
 - Each saved photo gets a fresh file name, so rotating refreshes every screen showing it.
 - Status (archive/donate) stays out of the item page until step 8, with its filters.
 - Typing into the running app needs the hardware keyboard disconnected in Playgrounds (seen on iPadOS 26.6); not an app bug.
+
+## Cloud builds replace Playgrounds (2026-12-20, confirmed by Jehan)
+
+- Swift Playgrounds on iPad is retired: it crashed often and copying files by hand was slow and error-prone.
+- The app stays Swift, SwiftUI and SwiftData. The repo now generates a normal Xcode project with **XcodeGen** (`project.yml`); the `.xcodeproj` itself isn't committed.
+- **GitHub Actions** (`macos-26` runner, Xcode 26) builds every pull request for the iOS simulator, so compile errors are caught and fixed before Jehan sees the PR. The repo is public, so builds are free.
+- Each PR build takes **simulator screenshots** (sample wardrobe, light and dark) and posts them as a PR comment. The images live on the `ci-screenshots` branch, never on `main`.
+- Screenshot mode is an `-screenshot <screen>` launch argument that shows sample data in memory; it never touches real data and does nothing in normal launches.
+- Bundle ID `com.heysanjeysan.wardrobe`, iPhone only, portrait.
+- Next (Phase B): once Jehan joins the Apple Developer Program, merges to `main` upload a build to **TestFlight**, installed on iPhone through the TestFlight app. Needs an App Store Connect API key saved as GitHub secrets.
+- The `@available(iOS 26.0, *)` markers from the Playgrounds days stay; they're harmless.
