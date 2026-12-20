@@ -23,7 +23,7 @@ struct MultiSelectList: View {
                     if let swatch = option.swatch {
                         Circle()
                             .fill(swatch)
-                            .overlay(Circle().strokeBorder(.secondary.opacity(0.4), lineWidth: 1))
+                            .overlay(Circle().strokeBorder(Color.secondary.opacity(0.4), lineWidth: 1))
                             .frame(width: 22, height: 22)
                             .accessibilityHidden(true)
                     }
@@ -50,10 +50,9 @@ struct MultiSelectList: View {
         if selection.contains(label) {
             selection.removeAll { $0 == label }
         } else {
-            let order = options.map(\.label)
-            selection = (selection + [label]).sorted {
-                (order.firstIndex(of: $0) ?? .max) < (order.firstIndex(of: $1) ?? .max)
-            }
+            let order: [String] = options.map { $0.label }
+            let updated: [String] = selection + [label]
+            selection = order.filter { updated.contains($0) }
         }
     }
 }
