@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Build step 2: add items from the photo library. `WardrobeItem` model (schema v1), photo files in Documents/Images, New Item sheet (type and brand), Wardrobe grid, long-press to delete.
+- Build step 2: add items from the photo library. `WardrobeItem` model (schema v1), photo files in Documents/Images, New Item sheet (type and brand), Wardrobe grid, long-press to delete. Rotate photos before saving; deletes and new items save straight away.
 
 - Build step 1: app shell. Wardrobe and Search tabs, empty state, Settings sheet, Atelier colours with dark mode, New York navigation titles.
 

@@ -16,23 +16,34 @@ struct AddItemView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
 
+    @State private var image: UIImage?
     @State private var type: ItemType?
     @State private var brand = ""
     @State private var saveError: String?
+    @FocusState private var brandFocused: Bool
+
+    /// The photo as it will be saved, including any rotation.
+    private var currentImage: UIImage { image ?? photo.image }
 
     var body: some View {
         NavigationStack {
             Form {
                 Section {
-                    Image(uiImage: photo.image)
+                    Image(uiImage: currentImage)
                         .resizable()
                         .scaledToFit()
                         .frame(maxWidth: .infinity, maxHeight: 280)
                         .clipShape(.rect(cornerRadius: 20))
                         .accessibilityLabel("Chosen photo")
+
+                    HStack {
+                        Button("Rotate Left", systemImage: "rotate.left") { rotate(clockwise: false) }
+                        Spacer()
+                        Button("Rotate Right", systemImage: "rotate.right") { rotate(clockwise: true) }
+                    }
+                    .buttonStyle(.bordered)
                 }
                 .listRowBackground(Color.clear)
-                .listRowInsets(EdgeInsets())
 
                 Section("Details") {
                     Picker("Type", selection: $type) {
@@ -41,8 +52,12 @@ struct AddItemView: View {
                             Text(option.label).tag(Optional(option))
                         }
                     }
-                    TextField("Brand", text: $brand)
+                    TextField("Brand", text: $brand, prompt: Text("Brand (optional)"))
                         .textInputAutocapitalization(.words)
+                        .autocorrectionDisabled()
+                        .focused($brandFocused)
+                        .submitLabel(.done)
+                        .onSubmit { brandFocused = false }
                 }
             }
             .scrollContentBackground(.hidden)
@@ -73,12 +88,17 @@ struct AddItemView: View {
         guard let type else { return }
         let item = WardrobeItem(type: type, brand: brand.trimmingCharacters(in: .whitespacesAndNewlines))
         do {
-            item.originalImage = try ImageStore.saveOriginal(photo.image, id: item.id)
+            item.originalImage = try ImageStore.saveOriginal(currentImage, id: item.id)
         } catch {
             saveError = error.localizedDescription
             return
         }
         modelContext.insert(item)
+        try? modelContext.save()
         dismiss()
+    }
+
+    private func rotate(clockwise: Bool) {
+        image = ImageStore.rotatedQuarterTurn(currentImage, clockwise: clockwise)
     }
 }

@@ -114,9 +114,15 @@ struct WardrobeView: View {
         pendingPhoto = PendingPhoto(image: image)
     }
 
+    /// Deletes the item and saves straight away, then removes its photo files.
     private func delete(_ item: WardrobeItem) {
-        ImageStore.delete(item.originalImage)
-        ImageStore.delete(item.cutoutImage)
+        let files = [item.originalImage, item.cutoutImage]
         modelContext.delete(item)
+        do {
+            try modelContext.save()
+        } catch {
+            return // Keep the photos if the delete didn't save.
+        }
+        files.forEach(ImageStore.delete)
     }
 }

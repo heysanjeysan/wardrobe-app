@@ -55,6 +55,21 @@ enum ImageStore {
         return UIImage(cgImage: cgImage)
     }
 
+    /// Turns an image a quarter turn (90°) clockwise or anticlockwise.
+    nonisolated static func rotatedQuarterTurn(_ image: UIImage, clockwise: Bool) -> UIImage {
+        let size = image.size
+        let newSize = CGSize(width: size.height, height: size.width)
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = image.scale
+        format.opaque = true
+        return UIGraphicsImageRenderer(size: newSize, format: format).image { context in
+            let cg = context.cgContext
+            cg.translateBy(x: newSize.width / 2, y: newSize.height / 2)
+            cg.rotate(by: clockwise ? .pi / 2 : -.pi / 2)
+            image.draw(in: CGRect(x: -size.width / 2, y: -size.height / 2, width: size.width, height: size.height))
+        }
+    }
+
     /// Shrinks an image so its longest edge is at most `maxPixels`. Also bakes in the photo's rotation.
     nonisolated private static func downscaled(_ image: UIImage, maxPixels: CGFloat) -> UIImage {
         let width = image.size.width * image.scale
