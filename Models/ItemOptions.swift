@@ -43,7 +43,8 @@ enum ItemStatus: String, CaseIterable, Identifiable, Codable, Sendable {
     }
 }
 
-/// Starter list of occasions. Stored on the item as labels.
+/// Starter list of occasions. People can add and remove their own (see `TagLists`).
+/// Items store occasions as labels.
 enum Occasion: String, CaseIterable, Identifiable, Sendable {
     case casual = "Casual"
     case work = "Work"
@@ -100,6 +101,37 @@ enum ItemColour: String, CaseIterable, Identifiable, Sendable {
         case .yellow: 0xE9C46A
         case .orange: 0xE07A3A
         case .multicolour: 0xB9A6C9
+        }
+    }
+}
+
+/// Standard sizes, grouped for the size picker. People can add their own (see `TagLists`).
+enum SizeGroup: String, CaseIterable, Identifiable, Sendable {
+    case letter = "Letter"
+    case ukClothing = "UK clothing"
+    case waist = "Waist"
+    case shoes = "Shoes (UK)"
+    case other = "Other"
+
+    var id: Self { self }
+
+    var sizes: [String] {
+        switch self {
+        case .letter:
+            ["XXS", "XS", "S", "M", "L", "XL", "XXL", "3XL"]
+        case .ukClothing:
+            stride(from: 4, through: 24, by: 2).map { "UK \($0)" }
+        case .waist:
+            stride(from: 24, through: 42, by: 2).map { "W\($0)" }
+        case .shoes:
+            stride(from: 3.0, through: 13.0, by: 0.5).map { value in
+                let number = value.truncatingRemainder(dividingBy: 1) == 0
+                    ? String(Int(value))
+                    : String(format: "%.1f", value)
+                return "Shoe UK \(number)"
+            }
+        case .other:
+            ["One size"]
         }
     }
 }

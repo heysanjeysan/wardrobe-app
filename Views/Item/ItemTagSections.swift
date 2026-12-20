@@ -1,14 +1,15 @@
 import SwiftUI
 
-/// The tag fields shared by the New Item sheet and the item page.
+/// The editable tag fields shared by the New Item sheet and the Edit Item sheet.
 /// Type is handled by each screen, because it's required when adding.
 @available(iOS 26.0, *)
 struct ItemTagSections: View {
     @Bindable var item: WardrobeItem
 
-    private var currencyCode: String {
-        Locale.current.currency?.identifier ?? "GBP"
-    }
+    @AppStorage(TagLists.occasionsKey) private var occasionsStored = TagLists.defaultOccasions
+
+    /// Prices are in pounds sterling.
+    static let currencyCode = "GBP"
 
     /// Price as a plain number for the text field; 0 means "no price".
     private var priceBinding: Binding<Decimal> {
@@ -18,17 +19,18 @@ struct ItemTagSections: View {
         )
     }
 
-    private var hasPurchaseDate: Binding<Bool> {
-        Binding(
-            get: { item.purchaseDate != nil },
-            set: { item.purchaseDate = $0 ? (item.purchaseDate ?? .now) : nil }
-        )
-    }
-
+    /// Shows today until a date is picked; only a picked date is saved.
     private var purchaseDate: Binding<Date> {
         Binding(
             get: { item.purchaseDate ?? .now },
             set: { item.purchaseDate = $0 }
+        )
+    }
+
+    private var occasionList: Binding<[String]> {
+        Binding(
+            get: { TagLists.decode(occasionsStored) },
+            set: { occasionsStored = TagLists.encode($0) }
         )
     }
 
@@ -37,8 +39,12 @@ struct ItemTagSections: View {
             TextField("Brand", text: $item.brand, prompt: Text("Brand"))
                 .textInputAutocapitalization(.words)
                 .autocorrectionDisabled()
-            TextField("Size", text: $item.size, prompt: Text("Size"))
-                .autocorrectionDisabled()
+
+            NavigationLink {
+                SizePicker(selection: $item.size)
+            } label: {
+                LabeledContent("Size", value: item.size.isEmpty ? "Add" : item.size)
+            }
 
             NavigationLink {
                 MultiSelectList(
@@ -55,8 +61,9 @@ struct ItemTagSections: View {
             NavigationLink {
                 MultiSelectList(
                     title: "Occasion",
-                    options: Occasion.allCases.map { MultiSelectList.Option(label: $0.rawValue) },
-                    selection: $item.occasions
+                    options: occasionList.wrappedValue.map { MultiSelectList.Option(label: $0) },
+                    selection: $item.occasions,
+                    editableList: occasionList
                 )
             } label: {
                 LabeledContent("Occasion", value: summary(item.occasions))
@@ -65,14 +72,11 @@ struct ItemTagSections: View {
 
         Section("Purchase") {
             LabeledContent("Price") {
-                TextField("Price", value: priceBinding, format: .currency(code: currencyCode), prompt: Text("Add"))
+                TextField("Price", value: priceBinding, format: .currency(code: Self.currencyCode), prompt: Text("Add"))
                     .keyboardType(.decimalPad)
                     .multilineTextAlignment(.trailing)
             }
-            Toggle("Purchase date", isOn: hasPurchaseDate)
-            if item.purchaseDate != nil {
-                DatePicker("Date", selection: purchaseDate, in: ...Date.now, displayedComponents: .date)
-            }
+            DatePicker("Purchase date", selection: purchaseDate, in: ...Date.now, displayedComponents: .date)
         }
 
         Section("Notes") {

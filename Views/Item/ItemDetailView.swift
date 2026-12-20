@@ -1,7 +1,8 @@
 import SwiftUI
 import SwiftData
 
-/// The item page: large photo, then every tag, edited in place.
+/// The item page: large photo with rotate buttons, the name, then every tag.
+/// Tap Edit to change the tags.
 @available(iOS 26.0, *)
 struct ItemDetailView: View {
     @Bindable var item: WardrobeItem
@@ -10,6 +11,7 @@ struct ItemDetailView: View {
     @Environment(\.dismiss) private var dismiss
 
     @State private var showingOriginal = false
+    @State private var editing = false
     @State private var confirmingDelete = false
     /// Set when the person confirms delete; the delete runs once the page has closed.
     @State private var deleteOnClose = false
@@ -20,15 +22,9 @@ struct ItemDetailView: View {
     }
 
     var body: some View {
-        Form {
+        List {
             Section {
-                ItemThumbnail(imageName: shownImage, maxPixels: 1400)
-                    .clipShape(.rect(cornerRadius: 16))
-                    .padding(20)
-                    .frame(maxWidth: .infinity)
-                    .frame(height: 340)
-                    .background(Theme.cardBackground(forColour: item.colours.first), in: .rect(cornerRadius: 28))
-
+                photo
                 if item.cutoutImage != nil {
                     Picker("Image", selection: $showingOriginal) {
                         Text("Cutout").tag(false)
@@ -36,48 +32,51 @@ struct ItemDetailView: View {
                     }
                     .pickerStyle(.segmented)
                 }
-
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(item.title)
-                        .font(Theme.serif(.largeTitle, weight: .bold))
-                        .foregroundStyle(Theme.ink)
-                    Text(headerSubtitle)
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                }
-                .padding(.top, 4)
             }
             .listRowBackground(Color.clear)
-            .listRowInsets(EdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 0))
+            .listRowSeparator(.hidden)
 
             Section {
-                Picker("Type", selection: $item.type) {
-                    ForEach(ItemType.allCases) { option in
-                        Text(option.label).tag(option.rawValue)
-                    }
-                }
+                header
+            }
+            .listRowBackground(Color.clear)
+
+            Section("Details") {
+                LabeledContent("Type", value: item.itemType.label)
+                LabeledContent("Brand", value: valueOrDash(item.brand))
+                LabeledContent("Size", value: valueOrDash(item.size))
+                LabeledContent("Colour", value: valueOrDash(item.colours.joined(separator: ", ")))
+                LabeledContent("Occasion", value: valueOrDash(item.occasions.joined(separator: ", ")))
             }
 
-            ItemTagSections(item: item)
+            Section("Purchase") {
+                LabeledContent("Price", value: priceText)
+                LabeledContent("Purchase date", value: item.purchaseDate?.formatted(date: .abbreviated, time: .omitted) ?? "—")
+            }
+
+            if !item.notes.isEmpty {
+                Section("Notes") {
+                    Text(item.notes)
+                }
+            }
         }
         .scrollContentBackground(.hidden)
         .background(Theme.ground)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
+                Button("Edit") { editing = true }
+            }
+            ToolbarItem(placement: .topBarTrailing) {
                 Menu("More", systemImage: "ellipsis") {
-                    Button("Rotate Left", systemImage: "rotate.left") {
-                        rotate(clockwise: false)
-                    }
-                    Button("Rotate Right", systemImage: "rotate.right") {
-                        rotate(clockwise: true)
-                    }
-                    Divider()
                     Button("Delete Item", systemImage: "trash", role: .destructive) {
                         confirmingDelete = true
                     }
                 }
             }
+        }
+        .sheet(isPresented: $editing) {
+            ItemEditView(item: item)
         }
         .confirmationDialog("Delete this item?", isPresented: $confirmingDelete, titleVisibility: .visible) {
             Button("Delete Item", role: .destructive) {
@@ -90,10 +89,50 @@ struct ItemDetailView: View {
         .onDisappear {
             if deleteOnClose {
                 ItemActions.delete(item, in: modelContext)
-            } else {
-                try? modelContext.save()
             }
         }
+    }
+
+    /// The photo on its tinted card, with rotate buttons beside it.
+    private var photo: some View {
+        HStack(spacing: 12) {
+            rotateButton(clockwise: false)
+            ItemThumbnail(imageName: shownImage, maxPixels: 1400)
+                .clipShape(.rect(cornerRadius: 16))
+                .padding(16)
+                .frame(maxWidth: .infinity)
+                .frame(height: 320)
+                .background(Theme.cardBackground(forColour: item.colours.first), in: .rect(cornerRadius: 28))
+            rotateButton(clockwise: true)
+        }
+    }
+
+    private func rotateButton(clockwise: Bool) -> some View {
+        Button(clockwise ? "Rotate Right" : "Rotate Left",
+               systemImage: clockwise ? "rotate.right" : "rotate.left") {
+            showingOriginal = false
+            ItemActions.rotateOriginal(of: item, clockwise: clockwise, in: modelContext)
+        }
+        .labelStyle(.iconOnly)
+        .font(.title3)
+        .frame(width: 44, height: 44)
+        .buttonStyle(.glass)
+        .buttonBorderShape(.circle)
+    }
+
+    private var header: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(item.title)
+                .font(Theme.serif(.largeTitle, weight: .bold))
+                .foregroundStyle(Theme.ink)
+                .fixedSize(horizontal: false, vertical: true)
+            Text(headerSubtitle)
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(.vertical, 6)
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private var headerSubtitle: String {
@@ -103,8 +142,12 @@ struct ItemDetailView: View {
         return parts.joined(separator: " · ")
     }
 
-    private func rotate(clockwise: Bool) {
-        showingOriginal = false
-        ItemActions.rotateOriginal(of: item, clockwise: clockwise, in: modelContext)
+    private var priceText: String {
+        guard let price = item.price else { return "—" }
+        return price.formatted(.currency(code: ItemTagSections.currencyCode))
+    }
+
+    private func valueOrDash(_ value: String) -> String {
+        value.isEmpty ? "—" : value
     }
 }
