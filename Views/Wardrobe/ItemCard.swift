@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// One item in the Wardrobe grid: the photo on its own card, then the name and wear count.
+/// One item in the Wardrobe grid: the photo on its own tinted card, then the name and wear count.
 @available(iOS 26.0, *)
 struct ItemCard: View {
     let item: WardrobeItem
@@ -12,7 +12,7 @@ struct ItemCard: View {
                 .padding(16)
                 .frame(maxWidth: .infinity)
                 .frame(height: 196)
-                .background(Theme.linen, in: .rect(cornerRadius: 28))
+                .background(Theme.cardBackground(forColour: item.colours.first), in: .rect(cornerRadius: 28))
 
             VStack(alignment: .leading, spacing: 2) {
                 Text(item.title)
@@ -26,6 +26,7 @@ struct ItemCard: View {
             }
             .padding(.horizontal, 4)
         }
+        .contentShape(.rect)
         .accessibilityElement(children: .combine)
     }
 }

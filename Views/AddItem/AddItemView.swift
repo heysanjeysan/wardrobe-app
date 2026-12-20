@@ -7,8 +7,7 @@ struct PendingPhoto: Identifiable {
     let image: UIImage
 }
 
-/// The New Item sheet: shows the chosen photo and asks for the type (required) and brand.
-/// The full tag form arrives in Build step 3.
+/// The New Item sheet: the chosen photo, then the full tag form. Only the type is required.
 @available(iOS 26.0, *)
 struct AddItemView: View {
     let photo: PendingPhoto
@@ -16,11 +15,11 @@ struct AddItemView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.dismiss) private var dismiss
 
-    @State private var image: UIImage?
+    /// The item being filled in. It's only added to the wardrobe when Save is tapped.
+    @State private var draft = WardrobeItem(type: .other)
     @State private var type: ItemType?
-    @State private var brand = ""
+    @State private var image: UIImage?
     @State private var saveError: String?
-    @FocusState private var brandFocused: Bool
 
     /// The photo as it will be saved, including any rotation.
     private var currentImage: UIImage { image ?? photo.image }
@@ -45,20 +44,18 @@ struct AddItemView: View {
                 }
                 .listRowBackground(Color.clear)
 
-                Section("Details") {
+                Section {
                     Picker("Type", selection: $type) {
                         Text("Choose").tag(ItemType?.none)
                         ForEach(ItemType.allCases) { option in
                             Text(option.label).tag(Optional(option))
                         }
                     }
-                    TextField("Brand", text: $brand, prompt: Text("Brand (optional)"))
-                        .textInputAutocapitalization(.words)
-                        .autocorrectionDisabled()
-                        .focused($brandFocused)
-                        .submitLabel(.done)
-                        .onSubmit { brandFocused = false }
+                } footer: {
+                    Text("Type is required. Everything else is optional and can be changed later.")
                 }
+
+                ItemTagSections(item: draft)
             }
             .scrollContentBackground(.hidden)
             .background(Theme.ground)
@@ -86,14 +83,16 @@ struct AddItemView: View {
 
     private func save() {
         guard let type else { return }
-        let item = WardrobeItem(type: type, brand: brand.trimmingCharacters(in: .whitespacesAndNewlines))
+        draft.type = type.rawValue
+        draft.brand = draft.brand.trimmingCharacters(in: .whitespacesAndNewlines)
+        draft.createdAt = .now
         do {
-            item.originalImage = try ImageStore.saveOriginal(currentImage, id: item.id)
+            draft.originalImage = try ImageStore.saveOriginal(currentImage, id: draft.id)
         } catch {
             saveError = error.localizedDescription
             return
         }
-        modelContext.insert(item)
+        modelContext.insert(draft)
         try? modelContext.save()
         dismiss()
     }
