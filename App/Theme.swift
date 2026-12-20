@@ -16,6 +16,31 @@ enum Theme {
     /// Main text colour.
     static let ink = Color(uiColor: .themeDynamic(light: 0x1D2B26, dark: 0xF2F4F2))
 
+    /// Card behind an item, tinted from its first colour. Light colours and items with no colour use linen.
+    static func cardBackground(forColour name: String?) -> Color {
+        guard let name, let colour = ItemColour(rawValue: name) else { return linen }
+        return Color(uiColor: UIColor { traits in
+            let dark = traits.userInterfaceStyle == .dark
+            let hex = colour.hex
+            let r = CGFloat((hex >> 16) & 0xFF) / 255
+            let g = CGFloat((hex >> 8) & 0xFF) / 255
+            let b = CGFloat(hex & 0xFF) / 255
+            let lightness = 0.299 * r + 0.587 * g + 0.114 * b
+            if lightness > 0.8 {
+                return UIColor.themeDynamic(light: 0xECE6DC, dark: 0x2A2722).resolvedColor(with: traits)
+            }
+            // Mix 20% of the item colour into the ground (light) or 25% into the dark ground.
+            let ground: (CGFloat, CGFloat, CGFloat) = dark ? (0.063, 0.078, 0.071) : (0.984, 0.980, 0.973)
+            let amount: CGFloat = dark ? 0.25 : 0.2
+            return UIColor(
+                red: ground.0 + (r - ground.0) * amount,
+                green: ground.1 + (g - ground.1) * amount,
+                blue: ground.2 + (b - ground.2) * amount,
+                alpha: 1
+            )
+        })
+    }
+
     // MARK: Type
 
     /// Serif (New York) font for titles, item names and outfit names. Scales with Dynamic Type.

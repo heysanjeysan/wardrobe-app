@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Build step 3: item page (tap a card). Edit every tag in place: type, brand, size, colour, occasion, price, purchase date, notes. Rotate or delete from the ⋯ menu. Cards are tinted from the item's first colour. The New Item sheet uses the same full tag form. Item page is read-only with an Edit sheet (Cancel undoes), rotate buttons beside the photo, size picker with standard and custom sizes, editable occasion list, prices in GBP.
+
 - Build step 2: add items from the photo library. `WardrobeItem` model (schema v1), photo files in Documents/Images, New Item sheet (type and brand), Wardrobe grid, long-press to delete. Rotate photos before saving; deletes and new items save straight away.
 
 - Build step 1: app shell. Wardrobe and Search tabs, empty state, Settings sheet, Atelier colours with dark mode, New York navigation titles.

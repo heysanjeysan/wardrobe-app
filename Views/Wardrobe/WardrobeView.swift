@@ -28,6 +28,9 @@ struct WardrobeView: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(Theme.ground)
             .navigationTitle("Wardrobe")
+            .navigationDestination(for: WardrobeItem.self) { item in
+                ItemDetailView(item: item)
+            }
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Settings", systemImage: "gearshape") {
@@ -63,12 +66,15 @@ struct WardrobeView: View {
         ScrollView {
             LazyVGrid(columns: columns, spacing: 20) {
                 ForEach(items) { item in
-                    ItemCard(item: item)
-                        .contextMenu {
-                            Button("Delete", systemImage: "trash", role: .destructive) {
-                                delete(item)
-                            }
+                    NavigationLink(value: item) {
+                        ItemCard(item: item)
+                    }
+                    .buttonStyle(.plain)
+                    .contextMenu {
+                        Button("Delete", systemImage: "trash", role: .destructive) {
+                            ItemActions.delete(item, in: modelContext)
                         }
+                    }
                 }
             }
             .padding(.horizontal, 16)
@@ -112,19 +118,5 @@ struct WardrobeView: View {
             return
         }
         pendingPhoto = PendingPhoto(image: image)
-    }
-
-    /// Deletes the item and saves straight away, then removes its photo files.
-    private func delete(_ item: WardrobeItem) {
-        let files = [item.originalImage, item.cutoutImage]
-        modelContext.delete(item)
-        do {
-            try modelContext.save()
-        } catch {
-            return // Keep the photos if the delete didn't save.
-        }
-        for file in files {
-            ImageStore.delete(file)
-        }
     }
 }

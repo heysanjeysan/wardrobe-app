@@ -20,15 +20,21 @@ enum ImageStore {
     }
 
     /// Saves the photo as a JPEG (max 2048 px) and returns its file name.
+    /// Each save gets a new file name, so screens showing the old photo refresh.
     nonisolated static func saveOriginal(_ image: UIImage, id: UUID) throws -> String {
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         let resized = downscaled(image, maxPixels: maxOriginalPixels)
         guard let data = resized.jpegData(compressionQuality: 0.85) else {
             throw StoreError.encodingFailed
         }
-        let name = "\(id.uuidString)-original.jpg"
+        let name = "\(id.uuidString)-original-\(UUID().uuidString.prefix(8)).jpg"
         try data.write(to: url(for: name), options: .atomic)
         return name
+    }
+
+    /// Loads a saved photo at full size.
+    nonisolated static func load(named name: String) -> UIImage? {
+        UIImage(contentsOfFile: url(for: name).path(percentEncoded: false))
     }
 
     /// Removes a saved photo. Does nothing if the name is nil or the file is already gone.

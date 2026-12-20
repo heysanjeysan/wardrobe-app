@@ -73,3 +73,16 @@ Mockup: https://claude.ai/artifact/WE1EdVwa3BVSGL2kuqCnqL
 - Type and status are stored as strings (raw values of `ItemType` / `ItemStatus`), so new options never need a migration.
 - Original photos are saved as JPEG, longest edge 2048 px, rotation baked in. Grid thumbnails are read from disk at 600 px off the main thread.
 - Until the item page exists (step 3), long-press a card to delete it.
+
+## Build step 3 (2026-12-20)
+
+- Colour palette (18 named colours, including Multicolour) and occasion list live in `ItemOptions.swift`. Items store names, so the palette can change without a migration.
+- Card tint comes from the item's first colour: 20% mixed into the ground (25% in dark mode); colours lighter than 80% use linen.
+- The item page is read-only; an **Edit** button opens a sheet with every field. Cancel restores the values from when the sheet opened.
+- Rotate buttons sit either side of the photo (glass circle buttons), not in a menu.
+- Size is picked from standard groups (letter XXS–3XL, UK women's 4–20, waist 24"–44", UK shoes 3–13, one size) plus the person's own sizes. Occasions are a person-editable list (add, swipe to remove). Both lists are kept in app settings; removing an option doesn't change items that already use it. They'll be included in backups (step 10).
+- Prices are always GBP.
+- Purchase date is a plain date picker. It shows today until a date is picked, and only a picked date is saved.
+- Each saved photo gets a fresh file name, so rotating refreshes every screen showing it.
+- Status (archive/donate) stays out of the item page until step 8, with its filters.
+- Typing into the running app needs the hardware keyboard disconnected in Playgrounds (seen on iPadOS 26.6); not an app bug.
