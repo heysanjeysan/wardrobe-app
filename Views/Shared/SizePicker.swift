@@ -19,7 +19,8 @@ struct SizePicker: View {
             }
 
             Section("Your sizes") {
-                ForEach(customSizes, id: \.self) { size in
+                ForEach(customSizes.map { "custom|\($0)" }, id: \.self) { key in
+                    let size = String(key.split(separator: "|").last ?? "")
                     row(size, value: size)
                 }
                 .onDelete { offsets in
@@ -35,7 +36,9 @@ struct SizePicker: View {
 
             ForEach(SizeGroup.allCases) { group in
                 Section(group.rawValue) {
-                    ForEach(group.sizes, id: \.self) { size in
+                    // Each row's identity includes its group, so no two rows in the list share one.
+                    ForEach(group.sizes.map { "\(group.rawValue)|\($0)" }, id: \.self) { key in
+                        let size = String(key.split(separator: "|").last ?? "")
                         row(size, value: size)
                     }
                 }

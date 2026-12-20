@@ -67,10 +67,13 @@ struct ItemTagSections: View {
         }
 
         Section("Purchase") {
-            LabeledContent("Price (£)") {
-                TextField("Price", text: $priceText, prompt: Text("0.00"))
+            HStack(spacing: 6) {
+                Text("£")
+                    .foregroundStyle(.secondary)
+                    .accessibilityHidden(true)
+                TextField("Price in pounds", text: $priceText, prompt: Text("Price"))
                     .keyboardType(.decimalPad)
-                    .multilineTextAlignment(.trailing)
+                    .frame(maxWidth: .infinity, alignment: .leading)
                     .onAppear {
                         priceText = item.price.map { "\($0)" } ?? ""
                     }
@@ -78,6 +81,7 @@ struct ItemTagSections: View {
                         item.price = Self.parsePrice(newValue)
                     }
             }
+            .contentShape(.rect)
             DatePicker("Purchase date", selection: purchaseDate, in: ...Date.now, displayedComponents: .date)
         }
 
