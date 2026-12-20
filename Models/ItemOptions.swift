@@ -108,30 +108,26 @@ enum ItemColour: String, CaseIterable, Identifiable, Sendable {
 /// Standard sizes, grouped for the size picker. People can add their own (see `TagLists`).
 enum SizeGroup: String, CaseIterable, Identifiable, Sendable {
     case letter = "Letter"
-    case ukClothing = "UK clothing"
-    case waist = "Waist"
+    case ukClothing = "UK women's"
+    case waist = "Waist (inches)"
     case shoes = "Shoes (UK)"
     case other = "Other"
 
     var id: Self { self }
 
+    /// Written out in full so each row always has a label.
     var sizes: [String] {
         switch self {
         case .letter:
-            ["XXS", "XS", "S", "M", "L", "XL", "XXL", "3XL"]
+            return ["XXS", "XS", "S", "M", "L", "XL", "XXL", "3XL"]
         case .ukClothing:
-            stride(from: 4, through: 24, by: 2).map { "UK \($0)" }
+            return ["UK 4", "UK 6", "UK 8", "UK 10", "UK 12", "UK 14", "UK 16", "UK 18", "UK 20"]
         case .waist:
-            stride(from: 24, through: 42, by: 2).map { "W\($0)" }
+            return ["24\"", "26\"", "28\"", "30\"", "32\"", "34\"", "36\"", "38\"", "40\"", "42\"", "44\""]
         case .shoes:
-            stride(from: 3.0, through: 13.0, by: 0.5).map { value in
-                let number = value.truncatingRemainder(dividingBy: 1) == 0
-                    ? String(Int(value))
-                    : String(format: "%.1f", value)
-                return "Shoe UK \(number)"
-            }
+            return ["Shoe UK 3", "Shoe UK 3.5", "Shoe UK 4", "Shoe UK 4.5", "Shoe UK 5", "Shoe UK 5.5", "Shoe UK 6", "Shoe UK 6.5", "Shoe UK 7", "Shoe UK 7.5", "Shoe UK 8", "Shoe UK 8.5", "Shoe UK 9", "Shoe UK 9.5", "Shoe UK 10", "Shoe UK 10.5", "Shoe UK 11", "Shoe UK 11.5", "Shoe UK 12", "Shoe UK 12.5", "Shoe UK 13"]
         case .other:
-            ["One size"]
+            return ["One size"]
         }
     }
 }

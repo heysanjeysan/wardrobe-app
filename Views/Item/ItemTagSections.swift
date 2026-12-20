@@ -11,13 +11,9 @@ struct ItemTagSections: View {
     /// Prices are in pounds sterling.
     static let currencyCode = "GBP"
 
-    /// Price as a plain number for the text field; 0 means "no price".
-    private var priceBinding: Binding<Decimal> {
-        Binding(
-            get: { item.price ?? 0 },
-            set: { item.price = $0 == 0 ? nil : $0 }
-        )
-    }
+    /// What's typed in the price box. Kept as text so typing "12." doesn't jump around;
+    /// converted to a number on every change.
+    @State private var priceText = ""
 
     /// Shows today until a date is picked; only a picked date is saved.
     private var purchaseDate: Binding<Date> {
@@ -71,10 +67,16 @@ struct ItemTagSections: View {
         }
 
         Section("Purchase") {
-            LabeledContent("Price") {
-                TextField("Price", value: priceBinding, format: .currency(code: Self.currencyCode), prompt: Text("Add"))
+            LabeledContent("Price (£)") {
+                TextField("Price", text: $priceText, prompt: Text("0.00"))
                     .keyboardType(.decimalPad)
                     .multilineTextAlignment(.trailing)
+                    .onAppear {
+                        priceText = item.price.map { "\($0)" } ?? ""
+                    }
+                    .onChange(of: priceText) { _, newValue in
+                        item.price = Self.parsePrice(newValue)
+                    }
             }
             DatePicker("Purchase date", selection: purchaseDate, in: ...Date.now, displayedComponents: .date)
         }
@@ -83,6 +85,18 @@ struct ItemTagSections: View {
             TextField("Notes", text: $item.notes, prompt: Text("Care, fit, where it's from…"), axis: .vertical)
                 .lineLimit(3...8)
         }
+    }
+
+    /// Turns typed text like "45", "45.5" or "£1,200.00" into a price. Empty or invalid means no price.
+    static func parsePrice(_ text: String) -> Decimal? {
+        let cleaned = text
+            .replacingOccurrences(of: "£", with: "")
+            .replacingOccurrences(of: ",", with: "")
+            .trimmingCharacters(in: .whitespaces)
+        guard let value = Decimal(string: cleaned, locale: Locale(identifier: "en_GB")), value > 0 else {
+            return nil
+        }
+        return value
     }
 
     private func summary(_ values: [String]) -> String {

@@ -80,7 +80,7 @@ Mockup: https://claude.ai/artifact/WE1EdVwa3BVSGL2kuqCnqL
 - Card tint comes from the item's first colour: 20% mixed into the ground (25% in dark mode); colours lighter than 80% use linen.
 - The item page is read-only; an **Edit** button opens a sheet with every field. Cancel restores the values from when the sheet opened.
 - Rotate buttons sit either side of the photo (glass circle buttons), not in a menu.
-- Size is picked from standard groups (letter, UK clothing, waist, UK shoes, one size) plus the person's own sizes. Occasions are a person-editable list (add, swipe to remove). Both lists are kept in app settings; removing an option doesn't change items that already use it. They'll be included in backups (step 10).
+- Size is picked from standard groups (letter XXS–3XL, UK women's 4–20, waist 24"–44", UK shoes 3–13, one size) plus the person's own sizes. Occasions are a person-editable list (add, swipe to remove). Both lists are kept in app settings; removing an option doesn't change items that already use it. They'll be included in backups (step 10).
 - Prices are always GBP.
 - Purchase date is a plain date picker. It shows today until a date is picked, and only a picked date is saved.
 - Each saved photo gets a fresh file name, so rotating refreshes every screen showing it.
