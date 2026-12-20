@@ -123,6 +123,8 @@ struct WardrobeView: View {
         } catch {
             return // Keep the photos if the delete didn't save.
         }
-        files.forEach(ImageStore.delete)
+        for file in files {
+            ImageStore.delete(file)
+        }
     }
 }

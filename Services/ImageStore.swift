@@ -62,10 +62,11 @@ enum ImageStore {
         let format = UIGraphicsImageRendererFormat()
         format.scale = image.scale
         format.opaque = true
+        let angle: CGFloat = clockwise ? CGFloat.pi / 2 : -CGFloat.pi / 2
         return UIGraphicsImageRenderer(size: newSize, format: format).image { context in
             let cg = context.cgContext
             cg.translateBy(x: newSize.width / 2, y: newSize.height / 2)
-            cg.rotate(by: clockwise ? .pi / 2 : -.pi / 2)
+            cg.rotate(by: angle)
             image.draw(in: CGRect(x: -size.width / 2, y: -size.height / 2, width: size.width, height: size.height))
         }
     }
