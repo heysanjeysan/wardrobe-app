@@ -2,3 +2,6 @@
 *.swiftpm/.swiftpm/
 .build/
 xcuserdata/
+*.xcodeproj/
+DerivedData/
+build/
