@@ -35,4 +35,4 @@ targets:
         INFOPLIST_KEY_NSCameraUsageDescription: "Take photos of your clothes to add them to your wardrobe."
         INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription: "Save the photos you take in Wardrobe to your Photos library."
         INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
-        ASSETCATALOG_COMPILER_APPICON_NAME: ""
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon

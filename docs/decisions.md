@@ -97,3 +97,11 @@ Mockup: https://claude.ai/artifact/WE1EdVwa3BVSGL2kuqCnqL
 - Bundle ID `com.heysanjeysan.wardrobe`, iPhone only, portrait.
 - Next (Phase B): once Jehan joins the Apple Developer Program, merges to `main` upload a build to **TestFlight**, installed on iPhone through the TestFlight app. Needs an App Store Connect API key saved as GitHub secrets.
 - The `@available(iOS 26.0, *)` markers from the Playgrounds days stay; they're harmless.
+
+## TestFlight (2026-12-21)
+
+- Jehan is enrolled in the Apple Developer Program (Individual). App record created in App Store Connect for `com.heysanjeysan.wardrobe`.
+- Every merge to `main` archives a signed Release build and uploads it to TestFlight (`scripts/testflight.sh`, job "Upload to TestFlight"). Signing is automatic and cloud-managed through an App Store Connect API key (Admin), stored as GitHub secrets `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8`, `APPLE_TEAM_ID`. No certificates are kept in the repo.
+- The build number is the workflow run number, so it always goes up. The version (`MARKETING_VERSION`) stays 0.1.0 until Phase 1 is done.
+- Without the secrets the upload step skips itself, so pull requests and forks still build.
+- First app icon: an off-white hanger on the Atelier green. A placeholder until we design a proper one.
