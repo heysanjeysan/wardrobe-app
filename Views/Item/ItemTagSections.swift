@@ -44,18 +44,6 @@ struct ItemTagSections: View {
 
             NavigationLink {
                 MultiSelectList(
-                    title: "Colour",
-                    options: ItemColour.allCases.map {
-                        MultiSelectList.Option(label: $0.rawValue, swatch: Color(uiColor: UIColor(themeHex: $0.hex)))
-                    },
-                    selection: $item.colours
-                )
-            } label: {
-                LabeledContent("Colour", value: summary(item.colours))
-            }
-
-            NavigationLink {
-                MultiSelectList(
                     title: "Occasion",
                     options: occasionList.wrappedValue.map { MultiSelectList.Option(label: $0) },
                     selection: $item.occasions,
@@ -63,6 +51,16 @@ struct ItemTagSections: View {
                 )
             } label: {
                 LabeledContent("Occasion", value: summary(item.occasions))
+            }
+        }
+
+        Section {
+            ColourSwatchGrid(selection: $item.colours)
+        } header: {
+            Text("Colour")
+        } footer: {
+            if !item.colours.isEmpty {
+                Text(item.colours.joined(separator: ", "))
             }
         }
 

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Rotate moved into Edit (Cancel undoes it), bigger photo on the item page, colour swatches in the form, Done button on Occasion.
+
 - TestFlight: merges to `main` upload a build to TestFlight. First app icon.
 
 - Cloud builds: `project.yml` (XcodeGen), GitHub Actions build on every PR with simulator screenshots posted to the PR. Playgrounds retired.
