@@ -39,6 +39,9 @@ cat > "$EXPORT_OPTIONS" <<PLIST
 </plist>
 PLIST
 
+# The archive is built unsigned. Automatic signing would want a development
+# profile here, which needs a registered device. The export step below signs
+# it for the App Store with Apple's cloud-managed distribution certificate.
 echo "Archiving build $BUILD_NUMBER"
 xcodebuild \
   -project Wardrobe.xcodeproj \
@@ -46,8 +49,8 @@ xcodebuild \
   -configuration Release \
   -destination 'generic/platform=iOS' \
   -archivePath "$ARCHIVE" \
-  "${AUTH[@]}" \
   DEVELOPMENT_TEAM="$APPLE_TEAM_ID" \
+  CODE_SIGNING_ALLOWED=NO \
   CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
   archive 2>&1 | tee archive.log | grep -E "error:|ARCHIVE (SUCCEEDED|FAILED)" || true
 test -d "$ARCHIVE" || { grep -E "error:" -A3 archive.log | head -60; exit 1; }
