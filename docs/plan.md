@@ -37,4 +37,9 @@ One PR each. Every step builds on its own in CI.
 9. [ ] **Search tab**: search across all tags with status scopes.
 10. [ ] **Backup**: export and restore `.aar`, "Last backed up" date, reminder banner.
 
+### Pencilled in (not scheduled yet)
+
+- [ ] **Add from a store link**: paste a product link, or use **Share to Wardrobe** from Safari's share sheet (a share extension). The phone fetches the page itself (no server), offers the page's images plus name, brand and price to pre-fill the item, and runs the on-device cutout on the chosen image. Sits beside Take Photo and Choose from Library.
+- [ ] **Photo tidy-up**: on-device by default (cutout, straighten, crop, light and colour), plus a capture guide when taking photos. Maybe an optional online "Enhance" later (needs its own decision, as it sends a photo off the phone).
+
 Later phases get their steps when we reach them.
