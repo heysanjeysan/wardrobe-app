@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Home-screen name is now Klädd. Store-link import and photo tidy-up pencilled into the plan.
+
 - Rotate moved into Edit (Cancel undoes it), bigger photo on the item page, colour swatches in the form, Done button on Occasion.
 
 - TestFlight: merges to `main` upload a build to TestFlight. First app icon.

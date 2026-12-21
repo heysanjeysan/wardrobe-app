@@ -112,3 +112,8 @@ Mockup: https://claude.ai/artifact/WE1EdVwa3BVSGL2kuqCnqL
 - The item page photo is larger (440 pt card, full width).
 - Colour is picked from swatches right in the form (no submenu); several can be picked. Size goes back after one tap; Occasion has a Done button because several can be picked.
 - Photo tidy-up direction (for step 4): on-device Vision subject lifting copes with messy backgrounds, plus on-device straighten, crop, light/colour correction and a neutral background. Generative clean-up (creases, reshaping) would need an online AI service and break the on-device rule; that's a separate decision for Phase 3 (flat lay).
+
+## App name (2026-12-21)
+
+- The app is called **Klädd** ("Wardrobe" was taken on App Store Connect). Only the home-screen name changes; the Wardrobe tab and screen titles stay. Bundle ID stays `com.heysanjeysan.wardrobe`.
+- Store-link import and photo tidy-up are pencilled into the plan (see plan.md).

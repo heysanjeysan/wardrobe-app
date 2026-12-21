@@ -1,4 +1,4 @@
-# Wardrobe
+# Klädd
 
 A personal wardrobe manager for iPhone, shared with friends and family. Built in SwiftUI with SwiftData, iOS 26 minimum, everything on-device (no accounts, no backend).
 
