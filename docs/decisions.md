@@ -105,3 +105,10 @@ Mockup: https://claude.ai/artifact/WE1EdVwa3BVSGL2kuqCnqL
 - The build number is the workflow run number, so it always goes up. The version (`MARKETING_VERSION`) stays 0.1.0 until Phase 1 is done.
 - Without the secrets the upload step skips itself, so pull requests and forks still build.
 - First app icon: an off-white hanger on the Atelier green. A placeholder until we design a proper one.
+
+## Item page and picker tweaks (2026-12-21)
+
+- Rotate moved from the item page into the Edit sheet. Turns are previewed and only saved on Done, so Cancel undoes them too.
+- The item page photo is larger (440 pt card, full width).
+- Colour is picked from swatches right in the form (no submenu); several can be picked. Size goes back after one tap; Occasion has a Done button because several can be picked.
+- Photo tidy-up direction (for step 4): on-device Vision subject lifting copes with messy backgrounds, plus on-device straighten, crop, light/colour correction and a neutral background. Generative clean-up (creases, reshaping) would need an online AI service and break the on-device rule; that's a separate decision for Phase 3 (flat lay).

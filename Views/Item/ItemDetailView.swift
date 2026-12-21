@@ -1,7 +1,7 @@
 import SwiftUI
 import SwiftData
 
-/// The item page: large photo with rotate buttons, the name, then every tag.
+/// The item page: large photo, the name, then every tag.
 /// Tap Edit to change the tags.
 @available(iOS 26.0, *)
 struct ItemDetailView: View {
@@ -35,6 +35,7 @@ struct ItemDetailView: View {
             }
             .listRowBackground(Color.clear)
             .listRowSeparator(.hidden)
+            .listRowInsets(EdgeInsets(top: 0, leading: 0, bottom: 8, trailing: 0))
 
             Section {
                 header
@@ -93,31 +94,14 @@ struct ItemDetailView: View {
         }
     }
 
-    /// The photo on its tinted card, with rotate buttons beside it.
+    /// The photo, large, on its tinted card. Rotate lives in the Edit sheet.
     private var photo: some View {
-        HStack(spacing: 12) {
-            rotateButton(clockwise: false)
-            ItemThumbnail(imageName: shownImage, maxPixels: 1400)
-                .clipShape(.rect(cornerRadius: 16))
-                .padding(16)
-                .frame(maxWidth: .infinity)
-                .frame(height: 320)
-                .background(Theme.cardBackground(forColour: item.colours.first), in: .rect(cornerRadius: 28))
-            rotateButton(clockwise: true)
-        }
-    }
-
-    private func rotateButton(clockwise: Bool) -> some View {
-        Button(clockwise ? "Rotate Right" : "Rotate Left",
-               systemImage: clockwise ? "rotate.right" : "rotate.left") {
-            showingOriginal = false
-            ItemActions.rotateOriginal(of: item, clockwise: clockwise, in: modelContext)
-        }
-        .labelStyle(.iconOnly)
-        .font(.title3)
-        .frame(width: 44, height: 44)
-        .buttonStyle(.glass)
-        .buttonBorderShape(.circle)
+        ItemThumbnail(imageName: shownImage, maxPixels: 1600)
+            .clipShape(.rect(cornerRadius: 18))
+            .padding(20)
+            .frame(maxWidth: .infinity)
+            .frame(height: 440)
+            .background(Theme.cardBackground(forColour: item.colours.first), in: .rect(cornerRadius: 28))
     }
 
     private var header: some View {

@@ -11,10 +11,29 @@ struct ItemEditView: View {
 
     /// The item's fields when the sheet opened, for Cancel.
     @State private var original: ItemSnapshot?
+    /// Quarter turns to apply to the photo when Done is tapped (negative is left).
+    @State private var quarterTurns = 0
 
     var body: some View {
         NavigationStack {
             Form {
+                Section {
+                    ItemThumbnail(imageName: item.originalImage, maxPixels: 1000)
+                        .rotationEffect(.degrees(Double(quarterTurns) * 90))
+                        .animation(.snappy, value: quarterTurns)
+                        .frame(width: 240, height: 240)
+                        .frame(maxWidth: .infinity)
+
+                    HStack {
+                        Button("Rotate Left", systemImage: "rotate.left") { quarterTurns -= 1 }
+                        Spacer()
+                        Button("Rotate Right", systemImage: "rotate.right") { quarterTurns += 1 }
+                    }
+                    .buttonStyle(.bordered)
+                    .disabled(item.originalImage == nil)
+                }
+                .listRowBackground(Color.clear)
+
                 Section {
                     Picker("Type", selection: $item.type) {
                         ForEach(ItemType.allCases) { option in
@@ -38,6 +57,7 @@ struct ItemEditView: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Done", systemImage: "checkmark") {
                         item.brand = item.brand.trimmingCharacters(in: .whitespacesAndNewlines)
+                        applyRotation()
                         try? modelContext.save()
                         dismiss()
                     }
@@ -50,6 +70,20 @@ struct ItemEditView: View {
                 }
             }
         }
+    }
+
+    /// Turns the saved photo by the net number of quarter turns (one file rewrite at most twice).
+    private func applyRotation() {
+        let turns = ((quarterTurns % 4) + 4) % 4
+        switch turns {
+        case 1: ItemActions.rotateOriginal(of: item, clockwise: true, in: modelContext)
+        case 2:
+            ItemActions.rotateOriginal(of: item, clockwise: true, in: modelContext)
+            ItemActions.rotateOriginal(of: item, clockwise: true, in: modelContext)
+        case 3: ItemActions.rotateOriginal(of: item, clockwise: false, in: modelContext)
+        default: break
+        }
+        quarterTurns = 0
     }
 }
 

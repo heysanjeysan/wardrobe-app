@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// A list of options with checkmarks, for picking several (occasions, colours).
+/// A list of options with checkmarks, for picking several (occasions). Done goes back.
 /// Selected labels are kept in the order of the options.
 /// Pass `editableList` to let people add options and swipe to remove them.
 @available(iOS 26.0, *)
@@ -16,6 +16,7 @@ struct MultiSelectList: View {
     @Binding var selection: [String]
     var editableList: Binding<[String]>? = nil
 
+    @Environment(\.dismiss) private var dismiss
     @State private var addingOption = false
     @State private var newOption = ""
 
@@ -34,9 +35,13 @@ struct MultiSelectList: View {
             .onDelete(perform: editableList == nil ? nil : { offsets in delete(at: offsets) })
 
             if editableList != nil {
-                Button("Add \(title)", systemImage: "plus") {
-                    newOption = ""
-                    addingOption = true
+                Section {
+                    Button("Add \(title)", systemImage: "plus") {
+                        newOption = ""
+                        addingOption = true
+                    }
+                } footer: {
+                    Text("Pick as many as you like. Swipe left on one to remove it from the list.")
                 }
             }
         }
@@ -45,8 +50,8 @@ struct MultiSelectList: View {
         .navigationTitle(title)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            if editableList != nil {
-                EditButton()
+            ToolbarItem(placement: .confirmationAction) {
+                Button("Done", systemImage: "checkmark") { dismiss() }
             }
         }
         .alert("Add \(title)", isPresented: $addingOption) {
