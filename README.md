@@ -2,7 +2,7 @@
 
 A personal wardrobe manager for iPhone, shared with friends and family. Built in SwiftUI with SwiftData, iOS 26 minimum, everything on-device (no accounts, no backend).
 
-This repo is the source of truth. Every pull request is built in the cloud by GitHub Actions (Xcode 26 on macOS), which also posts simulator screenshots to the PR. Once the Apple Developer Program is active, merged changes go to TestFlight for installing on iPhone.
+This repo is the source of truth. Every pull request is built in the cloud by GitHub Actions (Xcode 26 on macOS), which also posts simulator screenshots to the PR. Merged changes go to TestFlight for installing on iPhone.
 
 ## Layout
 
@@ -34,6 +34,6 @@ Stages: Discuss > Design > Plan > Build > Test > Review > Deploy. One pull reque
 
 1. Open the PR link. Wait for the green tick next to the latest commit (the cloud build, about 10 minutes).
 2. Scroll to the **Screenshots** comment and check the screens look right. Reply in the project chat with anything to change.
-3. Once TestFlight is set up: the build also arrives in the TestFlight app on your iPhone after merging.
+3. After merging, the new build arrives in the TestFlight app on your iPhone (about 20 to 30 minutes). Tap **Update** there.
 4. When you're happy, tap **Merge pull request**, then **Confirm merge**. Don't use "Delete branch" (it's reused).
 5. Say "merged" in the chat, and the next step starts.

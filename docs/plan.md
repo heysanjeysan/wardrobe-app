@@ -23,7 +23,8 @@
 
 One PR each. Every step builds on its own in CI.
 
-- [ ] **Cloud builds** (2026-12-20): Xcode project via XcodeGen, CI build and screenshots on every PR. Then TestFlight once the Apple Developer Program is active.
+- [x] **Cloud builds** (2026-12-20): Xcode project via XcodeGen, CI build and screenshots on every PR. 
+- [ ] **TestFlight** (2026-12-21): signed upload on every merge to `main`.
 
 1. [x] **App shell**: `TabView` with Wardrobe and Search, empty state, Settings sheet stub.
 2. [x] **Items from the photo library**: `WardrobeItem` model (versioned schema v1), image file storage, `PhotosPicker`, grid of items, type picker.
